@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10203c" />
+  <meta name="description" content="Download practical Android tools for railway staff." />
+  <title>Rail Tools — Android Apps for Railway Staff</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f1f5f9; --surface: #fff; --subtle: #f8fafc; --text: #0f172a;
+      --muted: #475569; --border: #cbd5e1; --accent: #ea580c; --accent-hover: #c2410c;
+      --accent-soft: #fff7ed; --accent-border: #fdba74; --shadow: 0 6px 20px #0f172a14;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#090d16; --surface:#111827; --subtle:#1e293b; --text:#f8fafc; --muted:#94a3b8;
+        --border:#334155; --accent:#f97316; --accent-hover:#ea580c; --accent-soft:#27170d;
+        --accent-border:#7c2d12; --shadow:0 8px 24px #0007; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    .topbar { position:sticky; top:0; z-index:2; background:#0f172af2; backdrop-filter:blur(10px); }
+    .topbar-inner,.hero-inner,.container,.footer-inner { width:min(960px,100%); margin:auto; padding-left:16px; padding-right:16px; }
+    .topbar-inner { min-height:58px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { color:white; text-decoration:none; font-weight:750; }
+    .lang-switch { display:flex; gap:3px; padding:3px; border:1px solid #ffffff30; border-radius:999px; background:#ffffff1f; }
+    .lang-btn { min-height:36px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#e2e8f0; font:inherit; font-weight:650; cursor:pointer; }
+    .lang-btn.active { color:#0f172a; background:white; }
+    .hero { padding:38px 0 44px; color:white; background:linear-gradient(135deg,#0f172a,#1e3a8a); border-bottom:4px solid var(--accent); }
+    .station-tag { display:inline-block; padding:4px 12px; border-radius:999px; background:#ffffff1f; color:#dbeafe; font-size:.85rem; font-weight:700; letter-spacing:.08em; }
+    h1 { margin:14px 0 10px; font-size:clamp(2rem,6vw,2.7rem); line-height:1.12; }
+    .hero p { max-width:620px; margin:0 0 22px; color:#dbeafe; font-size:1.08rem; }
+    .jump-btn { display:inline-flex; min-height:48px; align-items:center; padding:10px 20px; border-radius:12px; color:#0f172a; background:white; text-decoration:none; font-weight:750; }
+    .container { padding-top:32px; padding-bottom:32px; }
+    .section-title { margin:0 0 18px; font-size:1.5rem; line-height:1.25; }
+    .apps-grid { display:grid; grid-template-columns:1fr; gap:22px; }
+    @media (min-width:720px) { .apps-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .ticket-card,.install-box { overflow:hidden; border:1px solid var(--border); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
+    .ticket-card { display:flex; flex-direction:column; }
+    .ticket-top { display:flex; gap:14px; align-items:flex-start; padding:20px; }
+    .app-icon { width:56px; height:56px; display:grid; place-items:center; flex:none; border:1px solid var(--accent-border); border-radius:14px; background:var(--accent-soft); font-size:1.7rem; }
+    .app-title-group h3 { margin:0 0 4px; font-size:1.25rem; line-height:1.25; }
+    .app-summary { margin:0; color:var(--muted); font-weight:550; }
+    .ticket-body { flex:1; padding:0 20px 16px; }
+    .app-desc { margin:0 0 15px; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .meta-pill { padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--subtle); color:var(--muted); font-size:.88rem; }
+    .meta-pill strong { color:var(--text); }
+    .release-notes { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+    .release-notes summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:650; }
+    .release-notes ul { margin:4px 0; padding-left:20px; color:var(--muted); }
+    .ticket-divider { margin:0 12px; border-top:2px dashed var(--border); }
+    .ticket-action { padding:18px 20px 20px; background:var(--subtle); }
+    .download-btn { width:100%; min-height:52px; display:flex; justify-content:center; align-items:center; gap:8px; padding:12px 18px; border-radius:12px; background:var(--accent); color:white; text-decoration:none; text-align:center; font-size:1.04rem; font-weight:750; }
+    .download-btn:hover { background:var(--accent-hover); }
+    .install-box { padding:22px 20px; }
+    .steps-list { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+    .step-item { display:flex; gap:13px; align-items:flex-start; padding:13px; border:1px solid var(--border); border-radius:12px; background:var(--subtle); }
+    .step-num { width:32px; height:32px; display:grid; place-items:center; flex:none; border-radius:50%; background:#1e3a8a; color:white; font-weight:750; }
+    footer { margin-top:20px; padding:26px 0 36px; border-top:1px solid var(--border); background:var(--surface); text-align:center; }
+    .wa-link { display:none; min-height:48px; align-items:center; justify-content:center; margin-top:10px; padding:10px 20px; border-radius:12px; background:#16a34a; color:white; text-decoration:none; font-weight:750; }
+    .wa-link:hover { background:#15803d; }
+    .footer-note { margin:14px 0 0; color:var(--muted); font-size:.9rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Language and navigation">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">🚆 Rail Tools</a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="btn-hi" aria-pressed="false">हिंदी</button>
+      </div>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="station-tag" id="station-tag"></span>
+      <h1>Rail Tools</h1>
+      <p id="hero-subtitle"></p>
+      <a href="#apps" class="jump-btn" id="jump-btn"></a>
+    </div>
+  </header>
+  <main class="container">
+    <section id="apps" aria-labelledby="apps-heading">
+      <h2 class="section-title" id="apps-heading"></h2>
+      <div class="apps-grid" id="apps-grid"></div>
+    </section>
+    <section id="install" aria-labelledby="install-heading" style="margin-top:40px">
+      <div class="install-box">
+        <h2 class="section-title" id="install-heading"></h2>
+        <ol class="steps-list" id="steps-list"></ol>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <p id="footer-text" style="margin:0;font-weight:650"></p>
+      <a class="wa-link" id="wa-link" target="_blank" rel="noopener noreferrer"></a>
+      <p class="footer-note" id="footer-note"></p>
+    </div>
+  </footer>
+  <script>
+    // Attach APKs to GitHub Releases in this repository using these exact filenames.
+    const APPS_DATA = [
+      {
+        icon: "🚆", name: "Route & Fare Finder",
+        summary: { en: "Check station distances, train routes, and fare details quickly.", hi: "स्टेशन की दूरी, ट्रेन रूट और किराया जल्दी देखें।" },
+        description: { en: "Built for quick route reference during shift duty. Works smoothly on mobile screens without clutter.", hi: "ड्यूटी के दौरान रूट और दूरी देखने के लिए आसान ऐप। फ़ोन पर तेज़ चलता है।" },
+        version: "v1.0", size: "4.2 MB", date: "2026-12-01", asset: "route-fare-finder.apk",
+        releaseNotes: { en: ["Initial release for Android phones", "Fast search with clean ticket-style layout"], hi: ["एंड्रॉइड फ़ोन के लिए पहला वर्ज़न", "तेज़ सर्च और साफ़ लेआउट"] }
+      },
+      {
+        icon: "📄", name: "Duty Returns PDF",
+        summary: { en: "Format checking figures and generate clean PDF summaries.", hi: "चेकिंग रिकॉर्ड से साफ़ PDF रिपोर्ट तैयार करें।" },
+        description: { en: "Helps organize daily and monthly entries into neat PDF sheets ready for sharing or printing.", hi: "रोज़ और महीने के आंकड़ों को साफ़ PDF में बदलने में मदद करता है।" },
+        version: "v1.1", size: "5.8 MB", date: "2026-12-05", asset: "duty-returns-pdf.apk",
+        releaseNotes: { en: ["Improved PDF table alignment", "Smaller file size and faster export"], hi: ["PDF टेबल की अलाइनमेंट बेहतर की गई", "कम साइज़ और तेज़ एक्सपोर्ट"] }
+      }
+    ];
+
+    // Set this to your real WhatsApp Channel URL, or leave empty to hide the button.
+    const WHATSAPP_CHANNEL_URL = "";
+    const REPO_RELEASE_DOWNLOAD = "https://github.com/pabhilash02/rail-tools/releases/latest/download/";
+    const UI_TEXT = {
+      en: {
+        stationTag:"PLATFORM • ANDROID APPS", heroSubtitle:"Fast, practical Android utilities built for railway staff on duty.", jumpBtn:"View Apps ↓",
+        appsHeading:"Available Apps", versionLabel:"Version", sizeLabel:"Size", dateLabel:"Released", notesTitle:"Release notes", downloadBtn:"Download APK",
+        installHeading:"How to Install an APK", steps:["Tap Download APK on the app card and wait for the file to finish downloading.","Open the downloaded file from your phone notification or Downloads folder.","If asked, allow ‘Install from this source’ in Settings and tap Install."],
+        footerText:"Get new app updates on WhatsApp", waLink:"Join WhatsApp Channel", footerNote:"Rail Tools • Direct Android APK Downloads"
+      },
+      hi: {
+        stationTag:"प्लेटफ़ॉर्म • एंड्रॉइड ऐप्स", heroSubtitle:"रेलवे स्टाफ़ की ड्यूटी के लिए आसान और तेज़ एंड्रॉइड ऐप्स।", jumpBtn:"ऐप्स देखें ↓",
+        appsHeading:"उपलब्ध ऐप्स", versionLabel:"वर्ज़न", sizeLabel:"साइज़", dateLabel:"तारीख", notesTitle:"रिलीज़ नोट्स", downloadBtn:"APK डाउनलोड करें",
+        installHeading:"APK कैसे इंस्टॉल करें", steps:["ऐप कार्ड पर ‘APK डाउनलोड करें’ दबाएं और फ़ाइल डाउनलोड होने दें।","नोटिफ़िकेशन या Downloads फ़ोल्डर से डाउनलोड हुई फ़ाइल खोलें।","पूछे जाने पर Settings में ‘Install from this source’ ऑन करें और Install दबाएं."],
+        footerText:"नए ऐप्स और अपडेट के लिए WhatsApp चैनल से जुड़ें", waLink:"WhatsApp चैनल खोलें", footerNote:"Rail Tools • सीधे APK डाउनलोड"
+      }
+    };
+    const getSavedLanguage = () => { try { return localStorage.getItem("railToolsLang"); } catch { return null; } };
+    let currentLang = getSavedLanguage() === "hi" ? "hi" : "en";
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+
+    function setLang(lang) {
+      currentLang = lang === "hi" ? "hi" : "en";
+      try { localStorage.setItem("railToolsLang", currentLang); } catch { /* Storage may be disabled. */ }
+      renderPage();
+    }
+    function renderPage() {
+      const t = UI_TEXT[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+      document.getElementById("btn-hi").classList.toggle("active", currentLang === "hi");
+      document.getElementById("btn-en").setAttribute("aria-pressed", String(currentLang === "en"));
+      document.getElementById("btn-hi").setAttribute("aria-pressed", String(currentLang === "hi"));
+      for (const [id, key] of [["station-tag","stationTag"],["hero-subtitle","heroSubtitle"],["jump-btn","jumpBtn"],["apps-heading","appsHeading"],["install-heading","installHeading"],["footer-text","footerText"],["footer-note","footerNote"]]) document.getElementById(id).textContent = t[key];
+      const grid = document.getElementById("apps-grid");
+      grid.innerHTML = APPS_DATA.map((app) => {
+        const notes = (app.releaseNotes[currentLang] || app.releaseNotes.en || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("");
+        const summary = app.summary[currentLang] || app.summary.en;
+        const description = app.description[currentLang] || app.description.en;
+        const downloadUrl = REPO_RELEASE_DOWNLOAD + encodeURIComponent(app.asset);
+        return `<article class="ticket-card">
+          <div class="ticket-top"><div class="app-icon" aria-hidden="true">${escapeHTML(app.icon)}</div><div class="app-title-group"><h3>${escapeHTML(app.name)}</h3><p class="app-summary">${escapeHTML(summary)}</p></div></div>
+          <div class="ticket-body"><p class="app-desc">${escapeHTML(description)}</p>
+            <div class="meta-row"><span class="meta-pill"><strong>${t.versionLabel}:</strong> ${escapeHTML(app.version)}</span><span class="meta-pill"><strong>${t.sizeLabel}:</strong> ${escapeHTML(app.size)}</span><span class="meta-pill"><strong>${t.dateLabel}:</strong> ${escapeHTML(app.date)}</span></div>
+            <details class="release-notes"><summary>${t.notesTitle}</summary><ul>${notes}</ul></details>
+          </div><div class="ticket-divider" aria-hidden="true"></div><div class="ticket-action"><a href="${downloadUrl}" class="download-btn">⬇ ${t.downloadBtn} (${escapeHTML(app.size)})</a></div>
+        </article>`;
+      }).join("");
+      document.getElementById("steps-list").innerHTML = t.steps.map((step, index) => `<li class="step-item"><span class="step-num" aria-hidden="true">${index + 1}</span><span>${escapeHTML(step)}</span></li>`).join("");
+      const wa = document.getElementById("wa-link");
+      if (/^https:\/\/(?:chat\.whatsapp\.com|whatsapp\.com)\//i.test(WHATSAPP_CHANNEL_URL)) {
+        wa.href = WHATSAPP_CHANNEL_URL; wa.textContent = t.waLink; wa.style.display = "inline-flex";
+      } else { wa.style.display = "none"; }
+    }
+    document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
+    document.getElementById("btn-hi").addEventListener("click", () => setLang("hi"));
+    renderPage();
+  </script>
+</body>
+</html>
