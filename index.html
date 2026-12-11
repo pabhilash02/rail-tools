@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0f766e" />
   <meta name="description" content="Download practical Android tools for railway staff." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>📱</text></svg>" />
   <title>Rail Tools — Android Apps for Railway Staff</title>
   <style>
     :root {
@@ -131,23 +132,25 @@
     // Attach APKs to GitHub Releases in this repository using these exact filenames.
     const APPS_DATA = [
       {
-        icon: "🚆", name: "Route & Fare Finder",
-        summary: { en: "Check station distances, train routes, and fare details quickly.", hi: "स्टेशन की दूरी, ट्रेन रूट और किराया जल्दी देखें।" },
-        description: { en: "Built for quick route reference during shift duty. Works smoothly on mobile screens without clutter.", hi: "ड्यूटी के दौरान रूट और दूरी देखने के लिए आसान ऐप। फ़ोन पर तेज़ चलता है।" },
-        version: "v1.0", size: "4.2 MB", date: "2026-12-01", asset: "route-fare-finder.apk",
-        releaseNotes: { en: ["Initial release for Android phones", "Fast search with clean ticket-style layout"], hi: ["एंड्रॉइड फ़ोन के लिए पहला वर्ज़न", "तेज़ सर्च और साफ़ लेआउट"] }
+        icon: "🚆", name: "RailFare",
+        summary: { en: "Offline railway fare and penalty calculator for TTEs.", hi: "TTE कर्मचारियों के लिए ऑफ़लाइन रेलवे किराया और जुर्माना कैलकुलेटर।" },
+        description: { en: "Calculate railway fares, excess fare penalties, GST, and fare differences with built-in tariff tables for 1,500+ stations and 900+ train routes.", hi: "1,500+ स्टेशन और 900+ ट्रेन रूट के बने-बनाए किराया टैरिफ़ के साथ रेलवे किराया, अतिरिक्त जुर्माना, GST और किराए का अंतर कैलकुलेट करें।" },
+        version: "v1.0", size: "3.6 MB", date: "2026-12-10", asset: "RailFare-1.0.apk",
+        downloadUrl: "https://github.com/pabhilash02/rail-tools/releases/download/RailFare-v1.0/RailFare-1.0.apk",
+        releaseNotes: { en: ["Offline fare and penalty calculator", "GST, child fare, sleeper and class fare rules", "Quick fare difference and 10 train tariff categories"], hi: ["ऑफ़लाइन किराया और जुर्माना कैलकुलेटर", "GST, बाल किराया, स्लीपर और क्लास किराया नियम", "क्विक किराया अंतर और 10 ट्रेन टैरिफ़ श्रेणियां"] }
       },
       {
-        icon: "📄", name: "Duty Returns PDF",
-        summary: { en: "Format checking figures and generate clean PDF summaries.", hi: "चेकिंग रिकॉर्ड से साफ़ PDF रिपोर्ट तैयार करें।" },
-        description: { en: "Helps organize daily and monthly entries into neat PDF sheets ready for sharing or printing.", hi: "रोज़ और महीने के आंकड़ों को साफ़ PDF में बदलने में मदद करता है।" },
-        version: "v1.1", size: "5.8 MB", date: "2026-12-05", asset: "duty-returns-pdf.apk",
-        releaseNotes: { en: ["Improved PDF table alignment", "Smaller file size and faster export"], hi: ["PDF टेबल की अलाइनमेंट बेहतर की गई", "कम साइज़ और तेज़ एक्सपोर्ट"] }
+        icon: "📄", name: "RailReturns",
+        summary: { en: "Monthly railway returns and official PDF report desk.", hi: "मासिक रेलवे रिटर्न और आधिकारिक PDF रिपोर्ट डेस्क।" },
+        description: { en: "Built for Indian Railways TTEs and ticket collectors to prepare monthly returns, earning statements, analytics, EFT summaries and print-ready PDF reports.", hi: "भारतीय रेलवे TTE और टिकट कलेक्टरों के लिए मासिक रिटर्न, कमाई विवरण, एनालिटिक्स, EFT सारांश और प्रिंट-रेडी PDF रिपोर्ट तैयार करें।" },
+        version: "v1.0", size: "3.4 MB", date: "2026-12-10", asset: "RailReturns-v1.0.apk",
+        downloadUrl: "https://github.com/pabhilash02/rail-tools/releases/download/RailReturns-v1.0/RailReturns-v1.0.apk",
+        releaseNotes: { en: ["Monthly Returns and Earning Statement PDFs", "TTE Lobby Portal capture and EFT analytics", "Smart MR number mapping"], hi: ["मासिक रिटर्न और कमाई विवरण PDF", "TTE Lobby Portal कैप्चर और EFT एनालिटिक्स", "स्मार्ट MR नंबर मैपिंग"] }
       }
     ];
 
-    // Set this to your real WhatsApp Channel URL, or leave empty to hide the button.
-    const WHATSAPP_CHANNEL_URL = "";
+    // WhatsApp community used for app updates and support.
+    const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/I49YgQWeH910RxqksWkaOU";
     const REPO_RELEASE_DOWNLOAD = "https://github.com/pabhilash02/rail-tools/releases/latest/download/";
     const UI_TEXT = {
       en: {
@@ -155,14 +158,14 @@
         appsHeading:"Available Apps", appCountLabel:"Apps", searchPlaceholder:"Search apps...", searchLabel:"No apps match your search. Try another name or keyword.",
         versionLabel:"Version", sizeLabel:"Size", dateLabel:"Released", notesTitle:"What's New", downloadBtn:"Download APK",
         installHeading:"How to Install an APK", steps:["Tap Download APK on the app card and wait for the file to finish downloading.","Open the downloaded file from your phone notification or Downloads folder.","If asked, allow ‘Install from this source’ in Settings and tap Install."],
-        footerText:"Get new app updates on WhatsApp", waLink:"Join WhatsApp Channel", footerNote:"Rail Tools • Direct Android APK Downloads", navHome:"Home", navApps:"Apps", navInstall:"Install"
+        footerText:"Get new app updates on WhatsApp", waLink:"Join WhatsApp Group", footerNote:"Rail Tools • Direct Android APK Downloads", navHome:"Home", navApps:"Apps", navInstall:"Install"
       },
       hi: {
         stationTag:"एंड्रॉइड ऐप्स • रेलवे कर्मचारियों के लिए", heroSubtitle:"रेलवे कर्मचारियों के लिए तेज़ और आसान ऐप्स। ऐप चुनें और सीधे डाउनलोड करें।", jumpBtn:"ऐप्स देखें ↓",
         appsHeading:"उपलब्ध ऐप्स", appCountLabel:"ऐप", searchPlaceholder:"ऐप खोजें...", searchLabel:"आपकी खोज से कोई ऐप नहीं मिला। दूसरा नाम या शब्द आज़माएं।",
         versionLabel:"वर्ज़न", sizeLabel:"साइज़", dateLabel:"जारी", notesTitle:"नया क्या है", downloadBtn:"APK डाउनलोड करें",
         installHeading:"APK कैसे इंस्टॉल करें", steps:["ऐप कार्ड पर ‘APK डाउनलोड करें’ दबाएं और फ़ाइल डाउनलोड होने दें।","नोटिफ़िकेशन या Downloads फ़ोल्डर से डाउनलोड हुई फ़ाइल खोलें।","पूछे जाने पर Settings में ‘Install from this source’ ऑन करें और Install दबाएं."],
-        footerText:"नए ऐप्स और अपडेट के लिए WhatsApp चैनल से जुड़ें", waLink:"WhatsApp चैनल खोलें", footerNote:"Rail Tools • सीधे APK डाउनलोड", navHome:"होम", navApps:"ऐप्स", navInstall:"इंस्टॉल"
+        footerText:"नए ऐप्स और अपडेट के लिए WhatsApp ग्रुप से जुड़ें", waLink:"WhatsApp ग्रुप खोलें", footerNote:"Rail Tools • सीधे APK डाउनलोड", navHome:"होम", navApps:"ऐप्स", navInstall:"इंस्टॉल"
       }
     };
     const getSavedLanguage = () => { try { return localStorage.getItem("railToolsLang"); } catch { return null; } };
@@ -193,7 +196,7 @@
         const notes = (app.releaseNotes[currentLang] || app.releaseNotes.en || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("");
         const summary = app.summary[currentLang] || app.summary.en;
         const description = app.description[currentLang] || app.description.en;
-        const downloadUrl = REPO_RELEASE_DOWNLOAD + encodeURIComponent(app.asset);
+        const downloadUrl = app.downloadUrl || REPO_RELEASE_DOWNLOAD + encodeURIComponent(app.asset);
         return `<article class="ticket-card">
           <div class="ticket-top"><div class="app-icon" aria-hidden="true">${escapeHTML(app.icon)}</div><div class="app-title-group"><h3>${escapeHTML(app.name)}</h3><p class="app-summary">${escapeHTML(summary)}</p></div></div>
           <div class="ticket-body"><p class="app-desc">${escapeHTML(description)}</p>
