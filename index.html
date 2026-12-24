@@ -180,12 +180,13 @@
       display: grid;
       place-items: center;
       flex: none;
+      overflow: hidden;
       border: 1px solid #115E59;
       border-radius: 15px;
       background: #042F2E;
       box-shadow: 0 0 18px rgba(45,212,191,.14);
-      font-size: 1.8rem;
     }
+    .app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .app-title-group { min-width: 0; }
     .app-title-group h3 { margin: 0 0 4px; font-size: 1.17rem; line-height: 1.25; }
     .new-badge {
@@ -380,7 +381,7 @@
     // Attach APKs to GitHub Releases in this repository using these exact filenames.
     const APPS_DATA = [
       {
-        icon: "⚡", name: "Quick EFT",
+        icon: "quickEFT.jpg", name: "Quick EFT",
         summary: { en: "Fast and safe EFT entry for TTEs.", hi: "TTE कर्मचारियों के लिए तेज़ और सुरक्षित EFT एंट्री।" },
         description: { en: "Enter EFTs quickly with live totals, saved presets, a protected 2-step SYNC, Fed EFT tracking, duty reports and a built-in TTE Lobby Portal.", hi: "लाइव टोटल, सेव्ड प्रीसेट, सुरक्षित 2-स्टेप SYNC, Fed EFT ट्रैकिंग, ड्यूटी रिपोर्ट और बिल्ट-इन TTE Lobby Portal के साथ जल्दी EFT एंट्री करें।" },
         version: "v1.0", size: "3.0 MB", date: "2026-12-17", asset: "Quick_EFT.apk",
@@ -388,7 +389,7 @@
         releaseNotes: { en: ["Fast native EFT entry with live fare, penalty, GST and UBL totals", "Saved presets and safe 2-step SYNC confirmation", "Fed EFT tracker, duty reports and built-in TTE Lobby Portal"], hi: ["लाइव किराया, जुर्माना, GST और UBL टोटल के साथ तेज़ EFT एंट्री", "सेव्ड प्रीसेट और सुरक्षित 2-स्टेप SYNC पुष्टि", "Fed EFT ट्रैकिंग, ड्यूटी रिपोर्ट और बिल्ट-इन TTE Lobby Portal"] }
       },
       {
-        icon: "🚆", name: "RailFare",
+        icon: "railFare.jpg", name: "RailFare",
         summary: { en: "Offline railway fare and penalty calculator for TTEs.", hi: "TTE कर्मचारियों के लिए ऑफ़लाइन रेलवे किराया और जुर्माना कैलकुलेटर।" },
         description: { en: "Calculate railway fares, excess fare penalties, GST, and fare differences with built-in tariff tables for 1,500+ stations and 900+ train routes.", hi: "1,500+ स्टेशन और 900+ ट्रेन रूट के बने-बनाए किराया टैरिफ़ के साथ रेलवे किराया, अतिरिक्त जुर्माना, GST और किराए का अंतर कैलकुलेट करें।" },
         version: "v1.0", size: "3.6 MB", date: "2026-12-10", asset: "RailFare-1.0.apk",
@@ -396,7 +397,7 @@
         releaseNotes: { en: ["Offline fare and penalty calculator", "GST, child fare, sleeper and class fare rules", "Quick fare difference and 10 train tariff categories"], hi: ["ऑफ़लाइन किराया और जुर्माना कैलकुलेटर", "GST, बाल किराया, स्लीपर और क्लास किराया नियम", "क्विक किराया अंतर और 10 ट्रेन टैरिफ़ श्रेणियां"] }
       },
       {
-        icon: "📄", name: "RailReturns",
+        icon: "railReturns.jpg", name: "RailReturns",
         summary: { en: "Monthly railway returns and official PDF report desk.", hi: "मासिक रेलवे रिटर्न और आधिकारिक PDF रिपोर्ट डेस्क।" },
         description: { en: "Built for Indian Railways TTEs and ticket collectors to prepare monthly returns, earning statements, analytics, EFT summaries and print-ready PDF reports.", hi: "भारतीय रेलवे TTE और टिकट कलेक्टरों के लिए मासिक रिटर्न, कमाई विवरण, एनालिटिक्स, EFT सारांश और प्रिंट-रेडी PDF रिपोर्ट तैयार करें।" },
         version: "v1.0", size: "3.4 MB", date: "2026-12-10", asset: "RailReturns-v1.0.apk",
@@ -404,7 +405,7 @@
         releaseNotes: { en: ["Monthly Returns and Earning Statement PDFs", "TTE Lobby Portal capture and EFT analytics", "Smart MR number mapping"], hi: ["मासिक रिटर्न और कमाई विवरण PDF", "TTE Lobby Portal कैप्चर और EFT एनालिटिक्स", "स्मार्ट MR नंबर मैपिंग"] }
       },
       {
-        icon: "🧾", name: "Rail TA",
+        icon: "railTA.jpg", name: "Rail TA",
         summary: { en: "Create monthly TA Journal and NDA bills from your phone.", hi: "अपने फोन से मासिक TA जर्नल और NDA बिल बनाएं।" },
         description: { en: "Fetch TTE Lobby Portal duty reports, calculate TA and night-duty NDA automatically, and generate print-ready bills with secure staff access.", hi: "TTE Lobby Portal से ड्यूटी रिपोर्ट लें, TA और नाइट-ड्यूटी NDA की स्वचालित गणना करें और सुरक्षित स्टाफ़ एक्सेस के साथ प्रिंट-रेडी बिल बनाएं।" },
         version: "v1.0", size: "3.7 MB", date: "2026-12-15", asset: "RailTA.apk",
@@ -468,7 +469,7 @@
         const ageInDays = (todayUTC - appDayUTC) / 86400000;
         const newBadge = ageInDays >= 0 && ageInDays <= 14 ? '<span class="new-badge">NEW</span>' : "";
         return `<article class="ticket-card">
-          <div class="ticket-top"><div class="app-icon" aria-hidden="true">${escapeHTML(app.icon)}</div><div class="app-title-group"><h3>${escapeHTML(app.name)}${newBadge}</h3><p class="app-summary">${escapeHTML(summary)}</p></div></div>
+          <div class="ticket-top"><div class="app-icon" aria-hidden="true"><img src="${escapeHTML(app.icon)}" alt="" /></div><div class="app-title-group"><h3>${escapeHTML(app.name)}${newBadge}</h3><p class="app-summary">${escapeHTML(summary)}</p></div></div>
           <div class="ticket-body"><p class="app-desc">${escapeHTML(description)}</p>
             <dl class="meta-row"><div class="meta-item"><dt>${t.versionLabel}</dt><dd>${escapeHTML(app.version)}</dd></div><div class="meta-item"><dt>${t.sizeLabel}</dt><dd>${escapeHTML(app.size)}</dd></div><div class="meta-item"><dt>${t.dateLabel}</dt><dd>${escapeHTML(app.date)}</dd></div></dl>
             <details class="release-notes"><summary>${t.notesTitle}</summary><ul>${notes}</ul></details>
